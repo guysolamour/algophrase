@@ -1,0 +1,43 @@
+Algorithme AnalysePhrase
+    Déclarer c : caractère
+    Déclarer nbCaracteres, nbMots, nbVoyelles : entier
+    Déclarer precedentEspace : booléen
+
+    nbCaracteres := 0
+    nbMots := 0
+    nbVoyelles := 0
+    precedentEspace := Vrai
+
+    Écrire "Saisir une phrase se terminant par un point :"
+
+    Lire caractère c (un à un)
+
+    TANT QUE c <> '.' FAIRE
+        nbCaracteres := nbCaracteres + 1
+
+        // Compter les voyelles
+        SI c = 'a' OU c = 'e' OU c = 'i' OU c = 'o' OU c = 'u' 
+            OU c = 'A' OU c = 'E' OU c = 'I' OU c = 'O' OU c = 'U' ALORS
+            nbVoyelles := nbVoyelles + 1
+        FIN SI
+
+        // Compter les mots
+        SI c = ' ' ALORS
+            precedentEspace := Vrai
+        SINON
+            SI precedentEspace = Vrai ALORS
+                nbMots := nbMots + 1
+            FIN SI
+            precedentEspace := Faux
+        FIN SI
+
+        Lire caractère c
+    FIN TANT QUE
+
+    // Ajouter le point dans le compte des caractères
+    nbCaracteres := nbCaracteres + 1
+
+    Écrire "Nombre de caractères :", nbCaracteres
+    Écrire "Nombre de mots :", nbMots
+    Écrire "Nombre de voyelles :", nbVoyelles
+Fin Algorithme
